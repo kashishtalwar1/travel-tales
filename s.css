@@ -1,0 +1,100 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+}
+
+/* Section */
+.content {
+    width: 90%;
+    margin: 50px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+/* Card layout */
+.places {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover effect */
+.places:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Reverse layout */
+.places.reverse {
+    flex-direction: row-reverse;
+}
+
+/* Image styling */
+.places img {
+    width: 50%;
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Image hover zoom */
+.places:hover img {
+    transform: scale(1.1);
+}
+
+/* Text section */
+.place-text {
+    padding: 30px;
+    width: 50%;
+}
+
+/* Heading */
+.place-text h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #00e6e6;
+    letter-spacing: 1px;
+}
+
+/* Paragraph */
+.place-text p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #ddd;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+    .places {
+        flex-direction: column;
+    }
+
+    .places.reverse {
+        flex-direction: column;
+    }
+
+    .places img,
+    .place-text {
+        width: 100%;
+    }
+
+    .places img {
+        height: 250px;
+    }
+}

@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#021024,#052659,#0a9396);
+    color:#e6f1ff;
+}
+
+/* HERO */
+.state-hero{
+    height:75vh;
+    background:url('https://i.pinimg.com/1200x/1c/1f/61/1c1f6176df69a02cda0d0c7d98e03c91.jpg') center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.state-hero::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to top,#021024,rgba(0,0,0,0.5));
+}
+
+/* TITLE */
+.state-hero h1{
+    position:relative;
+    font-size:4rem;
+    letter-spacing:6px;
+    background:linear-gradient(90deg,#00f5d4,#38bdf8);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 20px rgba(0,255,200,0.6);
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #00f5d4; }
+    to{ text-shadow:0 0 30px #38bdf8,0 0 60px #00f5d4; }
+}
+
+/* SECTION */
+.section{
+    padding:70px 8%;
+}
+
+/* HEADINGS */
+h2{
+    text-align:center;
+    font-size:2.3rem;
+    margin-bottom:25px;
+    background:linear-gradient(90deg,#00f5d4,#38bdf8);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+h3{
+    color:#22c55e;
+    margin-top:12px;
+}
+
+/* TEXT */
+p{
+    color:#cfe8ff;
+    line-height:1.6;
+    font-size:0.95rem;
+}
+
+/* GRID */
+.places-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+/* CARD */
+.place-card{
+    background:rgba(255,255,255,0.04);
+    border-radius:15px;
+    padding:15px;
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(0,255,200,0.2);
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+/* GLOW HOVER */
+.place-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:
+        0 0 15px #00f5d4,
+        0 0 30px #38bdf8,
+        0 0 50px rgba(0,255,200,0.4);
+}
+
+/* LIGHT SWEEP */
+.place-card::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(120deg,transparent,rgba(0,255,200,0.3),transparent);
+    top:-100%;
+    transition:0.5s;
+}
+
+.place-card:hover::before{
+    top:100%;
+}
+
+/* IMAGE */
+img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+    border-radius:10px;
+    transition:0.4s;
+}
+
+/* IMAGE HOVER */
+.place-card:hover img{
+    transform:scale(1.1);
+}
+
+/* FESTIVAL + FOOD */
+.section img{
+    height:200px;
+    max-width:420px;
+    display:block;
+    margin:15px auto;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.7);
+}
+
+/* TEXT BOX */
+.container p{
+    background:rgba(255,255,255,0.05);
+    padding:12px;
+    border-radius:8px;
+    margin-top:8px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .state-hero h1{
+        font-size:2.5rem;
+        letter-spacing:3px;
+    }
+
+    img{
+        height:140px;
+    }
+}
